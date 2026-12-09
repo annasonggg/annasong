@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anna Song Portfolio</title>
+<meta name="claude:search" content="A personal design portfolio website with a short bio beside tilted polaroid photos, two featured product case studies shown as large colour cards, and a tabbed section of graphic design work and travel photography. Visitors hover to see links grow, photos wiggle and captions appear, and click a project to open its case study page. It looks like a cream scrapbook with monospace text and italic serif headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{min-height:min(92vh,860px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(48px,8vw,110px) clamp(40px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center}
+.snaps{position:relative;width:min(470px,100%);aspect-ratio:1/0.98;margin-inline:auto}
+.snap{--r:0deg;position:absolute;background:#fffdf6;padding:2.3%;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.25);transform:rotate(var(--r))}
+.snap img{width:100%;border-radius:3px;user-select:none;-webkit-user-drag:none}
+.snap.now{--r:-11deg;left:1%;top:3%;width:55%;z-index:2}
+.snap.baby{--r:3deg;left:36%;top:47%;width:63%;z-index:1}
+.bit{position:fixed;left:0;top:0;pointer-events:none;z-index:60;will-change:transform,opacity}
+.bit.star{clip-path:polygon(50% 0%,62.5% 28.3%,93.3% 25%,75% 50%,93.3% 75%,62.5% 71.7%,50% 100%,37.5% 71.7%,6.7% 75%,25% 50%,6.7% 25%,37.5% 28.3%)}
+.snap:hover{animation:wiggle .55s ease-in-out infinite;z-index:3}
+@keyframes wiggle{
+  0%,100%{transform:rotate(var(--r))}
+  25%{transform:rotate(calc(var(--r) - 4deg)) scale(1.02)}
+  75%{transform:rotate(calc(var(--r) + 4deg)) scale(1.02)}
+}
+.hello{position:absolute;left:66%;top:18%;font-size:clamp(16px,1.55vw,22px);line-height:1.45;letter-spacing:.02em;margin:0}
+.bio{font-size:clamp(15px,1.45vw,21px);line-height:1.45;letter-spacing:.02em;margin:0}
+.ln::after{content:" "}
+@media(min-width:901px){.bio{white-space:nowrap}.ln{display:block}.ln::after{content:none}}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(28px,5vw,72px);margin:clamp(56px,9vw,120px) 0 0;padding:0;list-style:none;font-size:clamp(14px,1.25vw,18px);letter-spacing:.02em}
+.contact a{text-decoration:none}
+.sq{position:relative}
+.sq::after{content:"";position:absolute;left:0;bottom:-5px;height:6px;width:0;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0/12px 6px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0/12px 6px;
+  transition:width .4s ease}
+a:hover .sq::after,a.sq:hover::after,a:focus-visible .sq::after,a.sq:focus-visible::after,.tab:not([aria-selected=true]):hover .sq::after,.tab:not([aria-selected=true]):focus-visible .sq::after{width:100%}
+.contact a{transition:transform .28s var(--spring),color .2s ease}
+.contact a:hover,.contact a:focus-visible{color:#0015FF}
+.arr{display:inline-block;margin-left:.3em;font-family:system-ui,sans-serif;font-size:.9em}
+@media(max-width:900px){
+  .hero{min-height:0}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .snaps{width:min(400px,92%)}
+  .bio{max-width:none}
+  .contact{justify-content:flex-start;flex-direction:column}
+}
+.nw{white-space:nowrap}
+</style>
+<header class="wrap hero enter">
+  <div class="hero-grid">
+    <div class="snaps" aria-label="Photos of Anna">
+      <figure class="snap now" style="margin:0"><img src="img/me-now.jpg" alt="Black and white portrait of Anna smiling" width="288" height="398"></figure>
+      <figure class="snap baby" style="margin:0"><img src="img/me-baby.jpg" alt="Anna as a toddler making a silly face with her hands around her eyes" width="388" height="321"></figure>
+      <p class="hello">welcome!<br>&lt;3</p>
+    </div>
+    <p class="bio">
+      <span class="ln">Hi! I’m Anna Song, a second-year at</span>
+      <span class="ln"><a class="pop c-princeton" href="https://www.princeton.edu" target="_blank" rel="noopener">Princeton University</a> studying Economics,</span>
+      <span class="ln">Computer Science, and Design. I’m a designer</span>
+      <span class="ln">and lead product manager for <a class="pop c-tigerapps sq" href="https://tigerapps.org/" target="_blank" rel="noopener">TigerApps</a>,</span>
+      <span class="ln">where I help build apps for Princeton</span>
+      <span class="ln">students. This past summer, I was a UI/UX</span>
+      <span class="ln">intern at the <a class="pop c-crai" href="#" target="_blank" rel="noopener">Center for Responsible AI</a> in</span>
+      <span class="ln">Lisbon, Portugal. When I’m not designing,</span>
+      <span class="ln">you can find me backpacking the Northeast,</span>
+      <span class="ln">taking photos (film &amp; digital), and enjoying</span>
+      <span class="ln">good eats!</span>
+    </p>
+  </div>
+  <ul class="contact">
+    <li><a class="pop" href="mailto:annasong@princeton.edu"><span class="sq">annasong@princeton.edu</span></a></li>
+    <li><a class="pop" href="tel:+13195126687"><span class="sq">319-512-6687</span></a></li>
+    <li><a class="pop" href="https://www.linkedin.com/in/anna-song-094781391/" target="_blank" rel="noopener"><span class="sq">linkedin</span><span class="arr" aria-hidden="true">↗</span></a></li>
+  </ul>
+</header>
+
+<hr class="rule">
+
+<!-- ============ FEATURE PRODUCTS ============ -->
+<style>
+.work{padding-block:clamp(48px,6vw,88px) clamp(64px,8vw,120px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,40px)}
+.card{display:block;text-decoration:none;color:inherit}
+.box{--c:#000;display:grid;place-items:center;aspect-ratio:1.55;background:var(--c);border-radius:10px;padding:9% 11%;transition:transform .35s var(--spring),box-shadow .35s ease}
+.box img{width:100%;border-radius:5px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+.box img.crop{aspect-ratio:1.72;object-fit:cover;object-position:top}
+.box:hover,.card:focus-visible .box{transform:scale(1.035);box-shadow:0 22px 40px -22px rgba(0,0,0,.45)}
+.card h3{font:400 clamp(22px,2.3vw,32px)/1.25 var(--serif);letter-spacing:.02em;margin:22px 0 6px}
+.card h3 span{padding-bottom:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(var(--bg),var(--bg)) 100% 100%/100% 8px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%230015FF' stroke-width='1.6'/%3E%3C/svg%3E") 0 100%/12px 6px repeat-x;
+  transition:background-size .4s ease,color .2s ease}
+.card h3:hover span,a:focus-visible h3 span,.card:has(.box:hover) h3 span{color:#0015FF;background-size:0% 8px,12px 6px}
+.meta{margin:0;font-size:clamp(13px,1.05vw,16px);letter-spacing:.08em}
+.meta span{margin:0 .9em}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap work" id="work">
+  <h2 class="kicker">Featured products!</h2>
+  <div class="cards">
+    <div class="card">
+      <a class="box" href="depawp.html" data-case style="--c:var(--depawp)" aria-label="Open Depawp case study"><img class="crop" src="img/shot-depawp.jpg" alt="Depawp marketplace home screen with listings for clothes, books and dorm items" width="2000" height="1422"></a>
+      <a href="depawp.html" data-case style="text-decoration:none"><h3><span>Depawp (Princeton marketplace)</span></h3></a>
+      <p class="meta">Designer &amp; Product Manager<span>|</span>Fall 2026</p>
+    </div>
+    <div class="card">
+      <a class="box" href="tigerpath.html" data-case style="--c:var(--tigerpath)" aria-label="Open TigerPath case study"><img src="img/shot-tigerpath.jpg" alt="TigerPath four-year course planner with semesters laid out in a grid" width="2000" height="1059"></a>
+      <a href="tigerpath.html" data-case style="text-decoration:none"><h3><span>TigerPath (Princeton <span class="nw">4-year</span> course planner)</span></h3></a>
+      <p class="meta">Designer<span>|</span>Spring 2026</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============ FUN STUFF ============ -->
+<style>
+.fun{padding-block:clamp(48px,6vw,88px) clamp(72px,9vw,140px)}
+.fun-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px clamp(28px,4vw,56px)}
+.tabs{display:flex;gap:clamp(20px,3vw,40px)}
+.tab{font:italic 400 clamp(16px,1.4vw,20px)/1.3 var(--serif);letter-spacing:0;background:none;border:0;padding:8px 0;color:var(--muted);transition:color .2s}
+.tab:not([aria-selected=true]):hover,.tab:not([aria-selected=true]):focus-visible{color:#0015FF}
+.tab[aria-selected=true]{cursor:inherit}
+.tab[aria-selected=true]{color:var(--ink)}
+.panel{margin-top:clamp(28px,3vw,44px)}
+.panel[hidden]{display:none}
+.rows{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)}
+.row{display:flex;gap:clamp(14px,1.6vw,22px)}
+.row>.tile{flex:var(--ar) 1 0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);align-items:stretch}
+.col>.tile:last-child{flex:1 1 auto;display:flex}
+.col>.tile:last-child img{height:100%;object-fit:cover;object-position:center}
+.col{display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)}
+.tile{position:relative;margin:0;border-radius:5px;overflow:hidden;background:#e9e8e1}
+.tile img{width:100%;height:auto;transition:transform .5s ease}
+.tile figcaption{position:absolute;inset:0;padding:clamp(14px,1.6vw,22px);background:rgba(18,18,18,.58);color:#fff;font:italic 400 clamp(15px,1.25vw,18px)/1.45 var(--serif);letter-spacing:0;opacity:0;transition:opacity .3s ease}
+.tile figcaption b{display:block;font-weight:500}
+.tile:hover figcaption,.tile.on figcaption,.tile:focus-visible figcaption{opacity:1}
+.tile:hover img,.tile.on img{transform:scale(1.02)}
+@media(max-width:760px){
+  .col>.tile:last-child img{height:auto}
+  .row{flex-direction:column}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<section class="wrap fun" id="fun">
+  <div class="fun-head">
+    <h2 class="kicker">Fun stuff!</h2>
+    <div class="tabs" role="tablist" aria-label="Fun stuff">
+      <button class="tab" role="tab" id="t-gd" aria-controls="p-gd" aria-selected="true"><span class="sq">graphic design</span></button>
+      <button class="tab" role="tab" id="t-ph" aria-controls="p-ph" aria-selected="false"><span class="sq">photography</span></button>
+    </div>
+  </div>
+  <div class="panel" id="p-gd" role="tabpanel" aria-labelledby="t-gd"></div>
+  <div class="panel" id="p-ph" role="tabpanel" aria-labelledby="t-ph" hidden></div>
+</section>
+
+<footer class="wrap" style="padding-bottom:40px;font-size:13px;color:var(--muted)">© 2026 Anna Song</footer>
+
+<script>
+{
+  // ---- edit your work here ----
+  // graphic design rows: [file, title, note, width, height]
+  const gd = [
+    [["gd-language-lovers","Language Lovers - West Side Story","",1070,692],
+     ["gd-trash-hunt","trash hunt! - West Side Story","",516,690],
+     ["gd-spring-search","Spring Search - West Side Story","",538,696]],
+    [["gd-campaign-countdown","Campaign Countdown - West Side Story","",1070,717],
+     ["gd-election-timeline","Campaign Countdown - West Side Story","",1072,718]],
+    [["gd-rave-poster","Crazy Rave Asians - Princeton Asian American Student Association","",588,800],
+     ["gd-rave-menu","AASA rave menu - Princeton Asian American Student Association","",640,800],
+     ["gd-merch","Moose Merch - Mathey College","",870,800]]
+  ];
+  // photography columns: [file, caption, width, height]
+  const ph = [
+    [["ph-lisbon-sangria","lisbon, portugal during summer internship",1400,933],
+     ["ph-yosemite-meadow","yosemite national park, california",1400,933],
+     ["ph-lisbon-cats","lisbon, portugal with some not so happy cats",933,1400],
+     ["ph-seagulls","seoul, south korea",1400,1050],
+     ["ph-tokyo-palace","tokyo, japan",1400,933]],
+    [["ph-yosemite-tree","yosemite national park, california",933,1400],
+     ["ph-mauna-kea","mauna kea, hawaii (highest point in hawaii)",1170,780],
+     ["ph-berlengas","berlengas island, portugal",1169,773],
+     ["ph-film-wall","photos from film photography class",1050,1204]],
+    [["ph-madeira","madeira, portugal during weekend getaway from summer internship",1400,933],
+     ["ph-tokyo-stroller","tokyo, japan",1400,935],
+     ["ph-beijing","beijing, china",933,1400],
+     ["ph-film-tray","developing photos from film photography class (i see why digital exists now)",1050,1400]]
+  ];
+  // ------------------------------
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const tile = (f, cap, w, h, note) =>
+    `<figure class="tile" tabindex="0" style="--ar:${(w/h).toFixed(3)}"><img src="img/${f}.jpg" alt="${esc(cap)}" width="${w}" height="${h}" loading="lazy"><figcaption>${note ? `<b>${esc(cap)}</b>${esc(note)}` : esc(cap)}</figcaption></figure>`;
+
+  document.getElementById("p-gd").innerHTML =
+    `<div class="rows">${gd.map(r => `<div class="row">${r.map(([f,t,n,w,h]) => tile(f,t,w,h,n)).join("")}</div>`).join("")}</div>`;
+  document.getElementById("p-ph").innerHTML =
+    `<div class="cols">${ph.map(c => `<div class="col">${c.map(([f,t,w,h]) => tile(f,t,w,h)).join("")}</div>`).join("")}</div>`;
+
+  // tabs
+  const tabs = [...document.querySelectorAll(".tab")];
+  const show = id => tabs.forEach(t => {
+    const on = t.id === id;
+    t.setAttribute("aria-selected", on);
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t.id));
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + 1) % 2]; n.focus(); show(n.id); }
+    });
+  });
+
+  // tap to show captions on touch screens
+  if (matchMedia("(hover: none)").matches) {
+    document.addEventListener("click", e => {
+      const t = e.target.closest(".tile");
+      document.querySelectorAll(".tile.on").forEach(x => { if (x !== t) x.classList.remove("on"); });
+      if (t) t.classList.toggle("on");
+    });
+  }
+
+  // case study "pop up": the colour card grows to fill the screen, then the page opens
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("a[data-case]").forEach(a => a.addEventListener("click", e => {
+    if (still || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = a.closest(".card").querySelector(".box");
+    const r = box.getBoundingClientRect();
+    const c = getComputedStyle(box).backgroundColor;
+    const cover = document.createElement("div");
+    cover.className = "cover";
+    Object.assign(cover.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", background: c, borderRadius: "10px" });
+    document.body.appendChild(cover);
+    const anim = cover.animate([
+      { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "10px" },
+      { left: "0px", top: "0px", width: innerWidth + "px", height: innerHeight + "px", borderRadius: "0px" }
+    ], { duration: 480, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
+    anim.onfinish = () => { location.href = a.getAttribute("href"); };
+  }));
+
+  // confetti + star burst when hovering either photo of me
+  const colors = ["#ff7a00", "#ff3d00", "#5a1df5", "#f35bd6", "#EBFF55", "#ffb3e6"];
+  const burst = (x, y) => {
+    for (let i = 0; i < 34; i++) {
+      const el = document.createElement("i");
+      const star = Math.random() < .4;
+      const size = star ? 10 + Math.random() * 10 : 6 + Math.random() * 6;
+      el.className = "bit" + (star ? " star" : "");
+      Object.assign(el.style, {
+        width: size + "px", height: (star ? size : size * (.45 + Math.random() * .6)) + "px",
+        background: colors[i % colors.length], borderRadius: star ? "0" : "2px"
+      });
+      document.body.appendChild(el);
+      // simple physics: launch outward, then gravity curves each piece into an arc
+      const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.6;
+      const speed = 260 + Math.random() * 260;
+      let vx = Math.cos(ang) * speed, vy = Math.sin(ang) * speed;
+      const g = 520, drag = .985, spin = (Math.random() - .5) * 900;
+      const dur = 2.2 + Math.random() * .9, steps = 14, frames = [];
+      let px = 0, py = 0;
+      for (let k = 0; k <= steps; k++) {
+        const t = k / steps;
+        frames.push({ transform: `translate(${x + px}px,${y + py}px) rotate(${spin * t}deg) scale(${k ? 1 : .4})`, opacity: t < .7 ? 1 : 1 - (t - .7) / .3 });
+        const dt = dur / steps;
+        px += vx * dt; py += vy * dt; vy += g * dt; vx *= Math.pow(drag, 10);
+      }
+      const a = el.animate(frames, { duration: dur * 1000, easing: "linear" });
+      a.onfinish = () => el.remove();
+    }
+  };
+  let last = 0;
+  document.querySelectorAll(".snap").forEach(sn => sn.addEventListener("mouseenter", e => {
+    if (still || Date.now() - last < 500) return;
+    last = Date.now();
+    const r = sn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+  }));
+  // coming back with the browser's back button
+  addEventListener("pageshow", () => document.querySelectorAll(".cover").forEach(c => c.remove()));
+}
+</script>
+</body>
+</html>

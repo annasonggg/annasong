@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TigerPath · Anna Song</title>
+<meta name="claude:search" content="A case study page for a four-year course planning tool, opening with a deep purple header, the project title and role, and a large screenshot of the planner. Below are sections for overview, problem, process, final designs and reflection, ready to be filled in. It reads like a designer portfolio project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{--c:#6b1fb3}
+.top{background:var(--c);color:#fff;padding:20px 0 clamp(40px,6vw,80px)}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.08em}
+.bar a{text-decoration:none;color:#fff}
+.close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);font-size:18px}
+.title{margin-top:clamp(40px,6vw,80px);animation:rise .6s .05s cubic-bezier(.2,.8,.2,1) both}
+.title h1{font:400 clamp(34px,5vw,64px)/1.1 var(--serif);letter-spacing:.02em;margin:0;text-wrap:balance}
+.title p{margin:14px 0 0;font-size:clamp(14px,1.2vw,17px);letter-spacing:.08em}
+.title p span{margin:0 .9em}
+.shot{margin-top:clamp(32px,5vw,64px);animation:rise .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.shot img{width:100%;border-radius:5px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.facts{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:24px 32px;padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--rule)}
+.facts dd,.facts li{white-space:nowrap}
+.facts ul{list-style:none;margin:0;padding:0}.facts li{margin-bottom:2px}
+.facts dt{font:italic 400 17px/1.3 var(--serif);letter-spacing:0;color:#666}
+.facts dd{margin:6px 0 0;font-size:15px}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,4vw,64px);padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--rule)}
+.sec h2{font:italic 700 clamp(24px,2.4vw,32px)/1.15 var(--serif);letter-spacing:.02em;margin:0}
+.todo{color:var(--muted);margin:0;max-width:62ch}
+.ph{margin-top:20px;border:1.5px dashed #cfcfc6;border-radius:5px;aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:clamp(40px,5vw,72px) 0 64px}
+.next a{font:400 clamp(20px,2vw,28px)/1.2 var(--serif);letter-spacing:0;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s ease;padding-bottom:2px}
+.next a:hover{background-size:100% 1.5px}
+.next small{display:block;font:13px var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.txt p{margin:0 0 1em;max-width:62ch}.txt p:last-child{margin-bottom:0}
+.txt b{font-weight:600}
+.dec{margin:0;padding-left:1.2em;max-width:62ch}.dec li{margin-bottom:1em}
+.chart{margin:28px 0 0;max-width:680px;background:#fff;border-radius:5px;padding:clamp(18px,2.4vw,28px)}
+.chart figcaption{font:italic 400 17px/1.35 var(--serif);letter-spacing:.01em;margin-bottom:12px}
+.chart figcaption span{font:13px var(--mono);color:var(--muted);margin-left:.5em;font-style:normal}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.5em;gap:12px;align-items:center;font-size:14px;padding:5px 0}
+.trk{height:14px;background:#ebeae2;border-radius:5px;overflow:hidden}.trk i{display:block;height:100%;background:var(--c);border-radius:5px}
+.val{text-align:right}
+.wide{margin:0 0 clamp(32px,4vw,56px)}.wide img{border-radius:5px;width:100%;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.wide figcaption,.pair figcaption{font:italic 400 15px/1.4 var(--serif);color:#666;margin-top:10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,44px)}
+.sec:has(+ .wide){border-bottom:0;padding-bottom:clamp(20px,2.5vw,32px)}
+.wide:has(+ .sec),.wide:has(+ .next){padding-bottom:clamp(40px,5vw,72px);border-bottom:1px solid var(--rule);margin-bottom:0}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ba>div{position:relative}.ba img{width:100%;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.tag{position:absolute;top:10px;left:10px;z-index:1;font:12px var(--mono);letter-spacing:.06em;background:#fff;color:var(--ink);padding:4px 9px;border-radius:5px}
+.tag.new{background:var(--c);color:#fff}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:center}
+.duo img,.trio img{border-radius:5px;width:100%}.duo figcaption{grid-column:1/-1}
+.trio{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,.85fr) auto minmax(0,.75fr);gap:clamp(14px,2vw,24px);align-items:center;background:#fff;border-radius:5px;padding:clamp(16px,2.5vw,32px)}
+.arrow{font:28px var(--mono);color:var(--muted);padding:0 4px}
+.trio img{max-height:440px;width:auto;max-width:100%;justify-self:center;border-radius:5px}
+.stack-figs{display:grid;place-items:center;background:#fff;border-radius:5px;padding:clamp(20px,4vw,48px);height:100%}
+.wide video{width:100%;border-radius:5px;display:block;background:#eee}
+@media(max-width:700px){.ba,.duo,.trio{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
+@media(max-width:900px){.facts{grid-template-columns:repeat(3,auto);justify-content:start;gap:28px 48px}}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,auto)}}
+@media(max-width:480px){.facts{grid-template-columns:auto}.sec{grid-template-columns:minmax(0,1fr)}}
+.nw{white-space:nowrap}
+.case .wrap{max-width:1360px}
+</style>
+</head>
+<body class="case">
+<header class="top">
+  <div class="wrap">
+    <nav class="bar"><a class="pop" href="index.html#work">← back</a><a class="close pop" href="index.html#work" aria-label="Close case study">✕</a></nav>
+    <div class="title">
+      <h1>TigerPath (Princeton <span class="nw">4-year</span> course planner)</h1>
+      <p>Designer<span>|</span>Spring 2026</p>
+    </div>
+    <div class="shot"><img src="img/tp-after-app.jpg" alt="TigerPath four-year course planner with semesters laid out in a grid"></div>
+  </div>
+</header>
+
+<main class="wrap enter" style="animation-delay:.25s">
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Designer</dd></div>
+    <div><dt>Timeline</dt><dd>Spring 2026</dd></div>
+    <div><dt>Team</dt><dd><ul><li>Joshua Lau</li><li>Claire Wang</li><li>Niyathi Kukkapalli</li><li>Brittney Barnwell</li></ul></dd></div>
+    <div><dt>Tools</dt><dd><ul><li>Figma</li></ul></dd></div>
+    <div><dt>Skills</dt><dd><ul><li>Feedback synthesis</li><li>UI redesign</li><li>Information architecture</li><li>Wireframing</li><li>Prototyping</li><li>Visual design</li></ul></dd></div>
+  </dl>
+
+  <section class="sec"><h2>Overview</h2><div class="txt">
+    <p>TigerPath is a four-year course planner for Princeton students. It lets students map out each semester, track progress toward their major and minor requirements, and monitor Princeton’s general degree requirements.</p>
+    <p>Because of the rigor of Princeton’s curriculum, the university does not allow double majors. Students must balance major requirements, minor requirements, and graduation requirements, which makes choosing a path a significant decision. TigerPath helps students who are weighing different majors and minors see exactly how they would fulfill each option.</p>
+    <p>TigerPath is part of the TigerApps ecosystem and integrates with Princeton Courses, which provides course ratings and descriptions.</p>
+  </div></section>
+
+  <section class="sec"><h2>The problem</h2><div class="txt">
+    <p>TigerPath had a large user base, but its interface was outdated. Text was cramped, the layout felt clunky, and many users found the color gradients confusing.</p>
+    <p>The data had also fallen out of date. Several majors and minors were missing, and courses that had not been offered in years were still listed.</p>
+  </div></section>
+
+  <section class="sec"><h2>Research</h2><div class="txt">
+    <p>Over time, students had submitted 451 responses to TigerPath’s feedback form. I reviewed all of them to determine which features to prioritize.</p>
+    <p>Three requests appeared most often: saving multiple plans, tracking minors and certificates, and keeping the course list current.</p>
+  </div></section>
+  <figure class="wide duo">
+    <img src="img/tp-feedback-1.jpg" alt="Student feedback asking for multiple plans, degree progress and updated courses" width="1260" height="848" loading="lazy">
+    <img src="img/tp-feedback-2.jpg" alt="Student feedback asking for minors, certificates and saving different schedules" width="1286" height="866" loading="lazy">
+    <figcaption>A few of the responses from TigerPath’s feedback forms</figcaption>
+  </figure>
+
+  <section class="sec"><h2>Key decisions</h2><div class="txt">
+    <ol class="dec">
+      <li><b>Multiple plans.</b> The original TigerPath offered a single board, so exploring a different major meant clearing everything and starting over. Students can now create separate plans, each with its own major and minors, and save, duplicate, or delete them.</li>
+      <li><b>Adding minors.</b> Previously, TigerPath tracked only a student’s major. Students can now add minors to any plan, and each minor appears in its own tab alongside the major in the requirements panel.</li>
+      <li><b>Updating the data.</b> We added new courses, removed those no longer offered, and added the missing majors and minors along with their requirements.</li>
+      <li><b>External credit.</b> Students can now fulfill a requirement with outside credit, such as AP, or search for courses that satisfy it.</li>
+      <li><b>Modernizing the UI.</b> We redesigned the outdated interface, gave text more space, and replaced the confusing gradients with a simpler color system.</li>
+    </ol>
+  </div></section>
+  <figure class="wide"><img src="img/tp-plans.jpg" alt="Editing a plan named ECO + SML with a major, minors, and save, delete and duplicate buttons" width="1954" height="1308" loading="lazy"><figcaption>Each plan has its own major and minors</figcaption></figure>
+  <figure class="wide duo">
+    <img src="img/tp-credit-menu.jpg" alt="A requirement menu with buttons to find satisfying courses or add external credit" width="1078" height="644" loading="lazy">
+    <div class="stack-figs"><img src="img/tp-credit-chip.jpg" alt="A requirement fulfilled with an external credit tag" width="564" height="216" loading="lazy"></div>
+    <figcaption>Finding courses for a requirement, or filling it with external credit</figcaption>
+  </figure>
+  <figure class="wide">
+    <div class="trio">
+    <img src="img/tp-panel-explore.jpg" alt="Explorations of the requirements panel with major, distribution and progress tabs" width="1190" height="594" loading="lazy">
+    <img src="img/tp-panel-explore-2.jpg" alt="An early requirements panel with a tab to add a minor" width="380" height="454" loading="lazy">
+    <span class="arrow" aria-hidden="true">→</span>
+    <img src="img/tp-panel-final.jpg" alt="Final requirements panel with separate tabs for the major and each minor" width="652" height="1408" loading="lazy">
+    </div>
+    <figcaption>Early versions of the requirements panel → the final tabs</figcaption>
+  </figure>
+
+  <section class="sec"><h2>Final designs</h2><div class="txt">
+    <p>The landing page and planner before and after the redesign.</p>
+  </div></section>
+  <figure class="wide ba">
+    <div><span class="tag">Before</span><img src="img/tp-before-landing.jpg" alt="Old TigerPath landing page" width="2000" height="1021" loading="lazy"></div>
+    <div><span class="tag new">After</span><img src="img/tp-after-landing.jpg" alt="New TigerPath landing page with an illustrated tiger steering a ship" width="2000" height="995" loading="lazy"></div>
+    <div><span class="tag">Before</span><img src="img/tp-before-app.jpg" alt="Old TigerPath planner" width="2000" height="981" loading="lazy"></div>
+    <div><span class="tag new">After</span><img src="img/tp-after-app.jpg" alt="New TigerPath planner with plan tabs, a four-year grid and requirement panels" width="2000" height="997" loading="lazy"></div>
+  </figure>
+  <figure class="wide"><video src="img/tigerpath-demo.mp4" autoplay muted loop playsinline aria-label="Screen recording of dragging courses into the new TigerPath planner and checking requirements"></video><figcaption>Planning courses in the new TigerPath</figcaption></figure>
+
+  <section class="sec"><h2>Reflection</h2><div class="txt">
+    <p><b>Taking ownership early.</b> TigerPath was my first TigerApps project, and I had begun learning Figma only a month earlier. Despite that, I had significant ownership over both design and product decisions, and I built a foundation in wireframing and prototyping along the way.</p>
+    <p><b>Being decisive.</b> This was my first experience building a product as part of a team. I learned to make decisions and commit to the roadmap so that we could ship by the end of the semester.</p>
+    <p><b>Listening to users.</b> Reviewing the feedback taught me to ground design decisions in what users actually ask for rather than in my own assumptions.</p>
+  </div></section>
+
+  <nav class="next"><a href="index.html#work"><small>back to</small>all work</a><a href="depawp.html"><small>next project</small>Depawp</a></nav>
+</main>
+
+</body>
+</html>
